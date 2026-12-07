@@ -18,8 +18,11 @@ from transformers import AutoProcessor, BitsAndBytesConfig, Qwen2_5_VLForConditi
 BASE_MODEL = "Qwen/Qwen2.5-VL-3B-Instruct"
 PROMPT = (
     "Extract these fields from the invoice image and answer with JSON only: "
-    "invoice_number, date, supplier, total. Copy values exactly as written "
-    "on the document. Use null if a field is missing."
+    "invoice_number, date, supplier, total. "
+    "Preserve the original language and script for invoice_number, supplier, and total. "
+    "Return the date in DD/MM/YYYY format using Western digits. "
+    "Convert Arabic-Indic digits in dates when needed. "
+    "Use null if a field is missing. Do not invent values."
 )
 IMAGE_EXTENSIONS = {".jpg", ".jpeg", ".png", ".webp", ".bmp", ".tif", ".tiff"}
 
@@ -34,7 +37,7 @@ def load_model(adapter_dir: Path):
         )
 
     processor = AutoProcessor.from_pretrained(
-        BASE_MODEL, min_pixels=128 * 28 * 28, max_pixels=320 * 28 * 28
+        BASE_MODEL, min_pixels=128 * 28 * 28, max_pixels=640 * 28 * 28
     )
     quant_config = BitsAndBytesConfig(
         load_in_4bit=True,
