@@ -12,6 +12,10 @@ venv/
 env/
 .env
 
+# Credentials / Secrets
+credentials/
+*service_account*.json
+
 # Large Dataset Files and Images (stored on Google Drive / Hugging Face, not Git)
 data/
 data/raw/

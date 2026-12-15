@@ -1,0 +1,9 @@
+fastapi
+uvicorn[standard]
+python-multipart
+python-dotenv
+gradio_client
+gspread
+google-auth
+httpx
+pydantic
