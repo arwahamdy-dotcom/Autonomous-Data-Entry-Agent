@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>قارئ الفواتير</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alexandria:wght@600;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="hero">
+    <div class="wrap">
+      <nav class="bar">
+        <span class="brand"><i aria-hidden="true"></i><span data-i18n="title">قارئ الفواتير</span></span>
+        <span class="toolbar">
+          <button type="button" id="lang-btn" data-i18n="langButton">English</button>
+          <button type="button" id="theme-btn" data-i18n="themeButton">المظهر</button>
+        </span>
+      </nav>
+      <div class="intro">
+        <div>
+          <h1 data-i18n="headline">من صورة الفاتورة إلى صف في الشيت</h1>
+          <p class="lead" data-i18n="subtitle">ارفع الفواتير، راجع البيانات، واستلم Google Sheet.</p>
+          <p id="mock-note" hidden data-i18n="mock">وضع تجريبي: البيانات وهمية ولا يُرسل أي ملف.</p>
+        </div>
+        <div class="art" aria-hidden="true">
+          <div class="paper">
+            <b data-i18n="sampleDoc">فاتورة نموذجية</b>
+            <p class="found"><span data-i18n="supplier">المورّد</span><em data-i18n="sampleSupplier">شركة النموذج</em></p>
+            <p class="found"><span data-i18n="invoice_number">رقم الفاتورة</span><em>INV-001</em></p>
+            <p class="found"><span data-i18n="artDate">التاريخ</span><em>10/01/2026</em></p>
+            <hr><hr><hr>
+            <p class="found big"><span data-i18n="total">الإجمالي</span><em>1500</em></p>
+            <div class="beam"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="panel" id="upload">
+      <h2 data-i18n="step1">١. رفع الملفات</h2>
+      <label id="drop" class="drop">
+        <input type="file" id="file-input" multiple accept=".jpg,.jpeg,.png,.webp,.bmp,.tif,.tiff,.json">
+        <strong data-i18n="dropTitle">اسحب الملفات هنا أو اضغط للاختيار</strong>
+        <span data-i18n="dropHint">صور فواتير أو ملف JSON</span>
+      </label>
+      <ul id="file-list"></ul>
+      <progress id="progress" hidden></progress>
+      <button id="extract-btn" disabled data-i18n="extract">استخراج البيانات</button>
+    </section>
+
+    <section class="panel" id="review" hidden>
+      <h2 data-i18n="step2">٢. مراجعة البيانات</h2>
+      <p data-i18n="reviewHint">القراءة الآلية قد تخطئ، خصوصاً في الأرقام والأسماء العربية. قارن كل فاتورة ثم أكّدها.</p>
+      <p id="counter"></p>
+      <div id="records"></div>
+      <button type="button" id="csv-btn" class="secondary" data-i18n="csv">تحميل نسخة CSV</button>
+      <button id="export-btn" data-i18n="save">حفظ في Google Sheet</button>
+    </section>
+
+    <p id="status" role="status" aria-live="polite"></p>
+
+    <section class="panel" id="result" hidden>
+      <h2 data-i18n="step3">٣. تم الحفظ</h2>
+      <a id="sheet-link" target="_blank" rel="noopener noreferrer" data-i18n="openSheet">فتح Google Sheet</a>
+      <button id="reset-btn" class="secondary" data-i18n="again">رفع فواتير جديدة</button>
+    </section>
+  </main>
+
+  <script src="config.js"></script>
+  <script src="i18n.js"></script>
+  <script src="api.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
